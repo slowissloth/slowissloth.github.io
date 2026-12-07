@@ -4,14 +4,13 @@
 
 ## 소개
 
-음악을 천천히 듣고 소리와 감상을 기록할 블로그입니다. 기존 글을 정리하고 새 음악평론을 처음부터 쓰는 중입니다.
+음악을 천천히 듣고 소리와 감상을 기록할 블로그입니다. 음악평론을 처음부터 채워나갈 예정입니다.
 
 [Link : https://slowissloth.github.io/](https://slowissloth.github.io/)
 
-## 현재 글
+## 게시글
 
-- 업무 스케줄: 홈페이지 맨 위에 고정
-- 음악평론: 새 글을 작성할 예정
+현재 공개된 게시글은 없습니다.
 
 ## 기술 스택
 
@@ -37,18 +36,9 @@ bash tools/run.sh
 수정했다면 `npm run build`를 다시 실행하세요. 배포용 생성 및 검사는
 `bash tools/test.sh`로 확인할 수 있습니다.
 
-## 새 음악평론 쓰기
+## 새 글 추가
 
-홈페이지의 **글쓰기** 버튼에서 초안을 작성할 수 있습니다. 초안은 현재 브라우저에만
-저장됩니다. **마크다운 내려받기**는 GitHub 권한 없이 사용할 수 있습니다.
-
-사이트에서 바로 발행하려면 GitHub의 fine-grained personal access token을
-발행 시 입력해야 합니다. 토큰의 대상 저장소는
-`slowissloth/slowissloth.github.io` 하나로 제한하고, Repository permissions에서
-**Contents: Read and write**만 허용하세요. 토큰은 사이트나 브라우저 저장소에
-보관하지 않습니다. 발행하면 `master` 브랜치의 `_posts/`에 새 글이 커밋됩니다.
-
-직접 파일을 만들려면 `_posts/YYYY-MM-DD-title.md`에 아래 내용으로 시작하세요.
+`_posts/YYYY-MM-DD-title.md`에 아래 내용으로 시작하세요.
 
 ```markdown
 ---

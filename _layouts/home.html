@@ -47,17 +47,13 @@ refactor: true
   {% endfor %}
 {% endif %}
 
-<section class="review-invite" aria-labelledby="write-heading">
-  <div class="review-invite-record" aria-hidden="true"><span></span></div>
-  <div class="review-invite-copy">
-    <span class="review-invite-eyebrow">THE LISTENING JOURNAL · 01</span>
-    <h2 id="write-heading">다음 곡의 이야기를 적어보세요.</h2>
-    <p>마음에 남은 소리를 천천히 기록하는 공간입니다.</p>
-  </div>
-  <a class="review-invite-link" href="{{ '/write/' | relative_url }}">
-    새 평론 쓰기 <span aria-hidden="true">↗</span>
-  </a>
-</section>
+{% if posts.size == 0 %}
+  <section class="empty-reviews" aria-labelledby="empty-reviews-heading">
+    <span class="empty-reviews-eyebrow">THE LISTENING JOURNAL</span>
+    <h1 id="empty-reviews-heading">아직 공개된 음악평론이 없습니다.</h1>
+    <p>좋아하는 음악의 이야기를 천천히 채워가겠습니다.</p>
+  </section>
+{% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
