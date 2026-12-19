@@ -9,8 +9,15 @@ on:
       - README.md
       - LICENSE
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Sunday at 07:17 in Seoul.
+  schedule:
+    - cron: '17 22 * * 6'
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: '근무표도 함께 갱신'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -23,13 +30,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  refresh:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'schedule' || inputs.refresh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.save.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check calendar parsing
+        run: python3 -B -m unittest discover -s tools -p 'test_shifts.py'
+      - name: Collect shifts
+        env:
+          ROSTER_ENDPOINT: ${{ secrets.ROSTER_ENDPOINT }}
+          ROSTER_GROUP: ${{ secrets.ROSTER_GROUP }}
+          ROSTER_NAME: ${{ secrets.ROSTER_NAME }}
+        run: python3 tools/fetch_shifts.py
+      - name: Save only the anonymous schedule
+        id: save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/data/shifts.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh weekly shifts'
+            git push origin HEAD:master
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: refresh
+    if: ${{ !cancelled() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped') }}
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ needs.refresh.outputs.commit || github.sha }}
           fetch-depth: 0
           submodules: true
 
@@ -60,6 +100,7 @@ jobs:
           path: "_site${{ steps.pages.outputs.base_path }}"
 
   deploy:
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -1,1 +1,7 @@
-<!-- A placeholder to allow defining custom metadata -->
+{% if page.layout == 'home' or page.shift_calendar %}
+  <link rel="stylesheet" href="{{ '/assets/css/shifts.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/shifts.js' | relative_url }}"></script>
+{% endif %}
+{% if page.shift_calendar %}
+  <meta name="robots" content="noindex">
+{% endif %}

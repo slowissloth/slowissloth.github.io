@@ -47,6 +47,10 @@ refactor: true
   {% endfor %}
 {% endif %}
 
+{% if paginator.page == 1 or paginator == nil %}
+  {% include shift-calendar.html view='week' %}
+{% endif %}
+
 {% if posts.size == 0 %}
   <section class="empty-reviews" aria-labelledby="empty-reviews-heading">
     <span class="empty-reviews-eyebrow">THE LISTENING JOURNAL</span>

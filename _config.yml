@@ -141,7 +141,8 @@ pwa:
     # Paths defined here will be excluded from the PWA cache.
     # Usually its value is the `baseurl` of another website that
     # shares the same domain name as the current website.
-    deny_paths: []
+    deny_paths:
+      - "/assets/data/shifts.json"
 
 paginate: 10
 

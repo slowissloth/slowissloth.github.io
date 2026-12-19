@@ -50,6 +50,23 @@ tags: [장르]
 여기에 새 평론을 작성합니다.
 ```
 
+## 근무표 갱신
+
+홈에서 이번 주, [근무표](https://slowissloth.github.io/schedule/)에서 월별 일정을 봅니다.
+매주 일요일 오전 7시 17분(한국 시간)에 GitHub Actions의 `Build and Deploy`가 실행됩니다.
+바로 갱신하려면 Actions에서 같은 워크플로의 `Run workflow`를 열고
+`master` 브랜치와 ‘근무표도 함께 갱신’을 선택하세요.
+
+조회 주소, 그룹, 이름은 저장소의 Actions secrets에 각각 `ROSTER_ENDPOINT`,
+`ROSTER_GROUP`, `ROSTER_NAME`으로 설정합니다. 원본 표는 저장하지 않습니다.
+공개 파일 `assets/data/shifts.json`에는 갱신 시각과 이번 달 1일 이후의 날짜별 기호만 남습니다.
+기호는 `_data/shift_codes.json`에서 관리합니다. 알 수 없는 기호가 나오거나 조회에 실패하면
+이전 일정을 유지합니다. 파서 테스트는 Python 3.9 이상에서 다음 명령으로 실행합니다.
+
+```bash
+python3 -B -m unittest discover -s tools -p 'test_shifts.py'
+```
+
 ## 기여하기
 
 음악에 관한 의견이나 사이트 개선 사항이 있다면 언제든 PR을 보내주세요!
